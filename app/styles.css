@@ -1,0 +1,175 @@
+/* Store Showdown — bold, sporty, head-to-head. System fonts only, no network loads. */
+:root {
+  --ink: #111318;
+  --paper: #f4f1ea;
+  --card: #fffdf7;
+  --red: #d8232a;
+  --blue: #1446c8;
+  --gold: #f5b301;
+  --green: #0e7a3d;
+  --line: #111318;
+  --muted: #5b5f68;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.45;
+}
+a { color: var(--blue); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+/* ---- header ---- */
+.masthead {
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 6px solid var(--red);
+  padding: 18px 0 14px;
+}
+.kicker { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: .95; margin: 0; text-transform: uppercase; letter-spacing: -1px; }
+h1 .vs-word { color: var(--red); }
+.tagline { font-family: Arial, Helvetica, sans-serif; font-size: 17px; margin: 12px 0 0; max-width: 720px; color: #e8e6df; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.stat { background: #1d2026; border: 2px solid #3a3f47; border-radius: 10px; padding: 8px 12px; min-width: 140px; }
+.stat-num { font-size: 26px; color: var(--gold); }
+.stat-label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #cfd2d6; }
+.checked-line { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #9aa0a8; margin: 14px 0 0; }
+
+/* ---- sections ---- */
+section { padding: 18px 0 4px; scroll-margin-top: 130px; }
+h2 { font-size: clamp(22px, 3.4vw, 32px); text-transform: uppercase; margin: 0 0 4px; letter-spacing: -.5px; }
+.section-sub { font-family: Arial, Helvetica, sans-serif; color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+
+/* ---- leaderboard ---- */
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.board-row {
+  display: grid; grid-template-columns: 64px 130px 1fr 90px 260px; align-items: center; gap: 12px;
+  background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 9px 14px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.board-champ { background: #fff3c4; }
+.board-rank { font-size: 20px; color: var(--red); }
+.board-store { font-size: 19px; }
+.store-amazon { color: #b25e00; }
+.store-bestbuy { color: #1446c8; }
+.store-walmart { color: #0071ce; }
+.store-target { color: #cc0000; }
+.board-bar { height: 14px; background: #e3e0d6; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; }
+.board-fill { display: block; height: 100%; background: var(--red); }
+.board-wins { font-size: 20px; text-align: right; }
+.board-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); }
+
+/* ---- gap strip ---- */
+.gap-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.gap-card {
+  background: var(--ink); color: #fff; border-radius: 12px; padding: 10px; cursor: pointer;
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--red);
+}
+.gap-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); }
+.gap-amount { font-size: 22px; color: var(--gold); }
+.gap-name { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; margin-top: 6px; }
+.gap-line { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #c9ccd2; margin-top: 4px; }
+
+/* ---- filter bar ---- */
+.filters {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper); padding: 10px 0; border-bottom: 3px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.filters input, .filters select {
+  font-family: Arial, Helvetica, sans-serif; font-size: 15px; padding: 10px 12px;
+  border: 3px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.filters input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+.filters label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.filters select { max-width: 200px; }
+.btn-reset {
+  font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; cursor: pointer;
+  padding: 10px 14px; border: 3px solid var(--line); border-radius: 8px; background: #fff;
+}
+.btn-reset:hover { background: var(--gold); }
+#result-count { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--muted); margin-left: auto; }
+
+/* ---- fight cards ---- */
+.arena-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 0 8px; }
+.fight-card {
+  background: var(--card); border: 3px solid var(--line); border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--line); padding: 16px; position: relative; overflow: hidden;
+}
+.fight-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.fight-name { font-size: 21px; margin: 0; line-height: 1.15; }
+.fight-blurb { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.verdict { flex: 0 0 auto; text-align: center; border: 3px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 118px; }
+.verdict-label { display: block; font-size: 16px; }
+.verdict-note { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 11px; margin-top: 3px; line-height: 1.3; }
+.verdict-new_low { background: var(--gold); }
+.verdict-strong { background: #bfe6c8; }
+.verdict-routine { background: #e3e0d6; }
+.arena { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; margin-top: 14px; }
+.arena:has(.offer:nth-child(5)) { grid-template-columns: 1fr auto 1fr auto 1fr; }
+.arena:has(.offer:nth-child(7)) { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; }
+.offer { border: 3px solid var(--line); border-radius: 10px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
+.offer-winner { background: #fff3c4; border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
+.offer-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.offer-store { font-size: 15px; white-space: nowrap; }
+.winner-badge { background: var(--red); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 99px; letter-spacing: 1px; }
+.offer-price { font-size: 30px; line-height: 1; margin-top: 2px; }
+/* Four-store fights share a half-width card: shrink type so prices fit. */
+.arena-4 .offer-price { font-size: 23px; }
+.arena-4 .offer-store { font-size: 13px; }
+.arena-4 .offer-buy { font-size: 12px; padding: 8px 4px; }
+.offer-was { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--muted); }
+.offer-was s { margin-right: 6px; }
+.offer-pct { color: var(--red); font-weight: bold; }
+.offer-save { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+.offer-buy {
+  display: block; text-align: center; margin-top: 6px; padding: 9px 6px;
+  background: var(--ink); color: #fff; text-decoration: none; border-radius: 8px;
+  font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 14px;
+}
+.offer-buy:hover { background: var(--red); }
+.offer-meta { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: var(--muted); display: grid; gap: 2px; margin-top: 4px; }
+.vs {
+  align-self: center; background: var(--red); color: #fff; font-size: 13px;
+  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 3px solid var(--line);
+}
+.fight-foot { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; margin: 12px 0 0; }
+.fight-evidence { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.fight-cat {
+  position: absolute; top: 0; right: 0; background: var(--ink); color: #fff;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px;
+  border-bottom-left-radius: 10px;
+}
+.solo-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.empty { font-family: Arial, Helvetica, sans-serif; font-size: 16px; text-align: center; padding: 30px 0; }
+
+/* ---- footer ---- */
+.method { border-top: 3px solid var(--line); margin-top: 26px; padding: 20px 0 40px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--muted); }
+.method h2 { color: var(--ink); }
+.method p { max-width: 820px; }
+
+/* ---- phone ---- */
+@media (max-width: 900px) {
+  .arena-grid { grid-template-columns: 1fr; }
+  .gap-strip { grid-template-columns: repeat(2, 1fr); }
+  .board-row { grid-template-columns: 52px 110px 1fr 80px; }
+  .board-note { display: none; }
+}
+@media (max-width: 640px) {
+  h1 { font-size: 44px; }
+  .arena, .arena:has(.offer:nth-child(5)), .arena:has(.offer:nth-child(7)) { grid-template-columns: 1fr; }
+  .vs { width: 100%; height: 30px; border-radius: 8px; }
+  .offer-price { font-size: 34px; }
+  .gap-strip { grid-template-columns: 1fr 1fr; }
+  .fight-head { flex-direction: column; }
+  .verdict { align-self: flex-start; }
+  .board-row { grid-template-columns: 44px 1fr 70px; }
+  .board-bar { display: none; }
+  .filters { position: static; }
+  .filters select { max-width: none; flex: 1 1 45%; }
+}

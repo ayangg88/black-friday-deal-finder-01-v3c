@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Showdown — Black Friday Deal Finder</title>
+<meta name="description" content="Black Friday deals compared head to head: the same product at Amazon, Best Buy, Walmart and Target, cheapest store wins. Prices checked 28 Nov 2026.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Black Friday 2026 &middot; checked today</p>
+    <h1>Store <span class="vs-word">Showdown</span></h1>
+    <p class="tagline">Same product. Four stores. One winner. We checked the same Black Friday deals at Amazon, Best Buy, Walmart and Target — the cheapest store takes the bout, and the gap is your edge.</p>
+    <div class="stats" id="stats"></div>
+    <p class="checked-line" id="checked-line"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="board-title">
+    <h2 id="board-title">Cheapest-store leaderboard</h2>
+    <p class="section-sub">Which store wins the most head-to-heads? Counted live from the showdowns below — ties count for every tied store.</p>
+    <ol class="board" id="leaderboard"></ol>
+  </section>
+
+  <section aria-labelledby="gaps-title" id="gaps">
+    <h2 id="gaps-title">Biggest price gaps</h2>
+    <p class="section-sub" id="gap-note"></p>
+    <div class="gap-strip" id="gap-strip"></div>
+  </section>
+
+  <div class="filters" role="search">
+    <input type="search" id="f-search" placeholder="Search products…" aria-label="Search products">
+    <label>Category <select id="f-category" aria-label="Filter by category"></select></label>
+    <label>Store <select id="f-store" aria-label="Filter by store"></select></label>
+    <label>Discount <select id="f-min" aria-label="Minimum discount"></select></label>
+    <label>Sort <select id="f-sort" aria-label="Sort products"></select></label>
+    <button class="btn-reset" id="f-reset" type="button">Reset</button>
+    <span id="result-count"></span>
+  </div>
+
+  <section aria-labelledby="arena-title" id="arena">
+    <h2 id="arena-title">The showdowns</h2>
+    <p class="section-sub">Every card is one product fought over by every store we verified. The gold card is the cheapest — tap “Buy at …” to go to that store. Each price names its store, its usual price, its discount, when it was checked and the source that showed it.</p>
+    <div class="arena-grid" id="arena-grid"></div>
+    <p class="empty" id="empty" hidden>No products match those filters. Loosen the search or hit Reset.</p>
+  </section>
+
+  <footer class="method">
+    <h2>How we checked</h2>
+    <p>Every price on this page was read on 28 Nov 2026, 06:30 UTC — either from the store’s own product page (Best Buy and Target pages opened live today) or from a deals roundup that names the store (The Shortcut, 9to5Toys, Tom’s Guide, TradingView / Benzinga). Each offer lists its source next to its price. A verdict of NEW LOW means the lowest price the sources have tracked for that product; STRONG means a big cut near the lowest; ROUTINE means a real but small or often-repeated cut.</p>
+    <p>Single-store products are shown solo and marked as such — we never guessed a second store’s price. Store links go to the product page the source published, or to that store’s own search for the product where the source linked a search. Prices move fast on Black Friday: always confirm the price at the store before you buy. Store Showdown is an independent deal finder and is not affiliated with Amazon, Best Buy, Walmart, Target or any brand shown.</p>
+  </footer>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
